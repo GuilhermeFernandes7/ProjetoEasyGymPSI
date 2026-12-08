@@ -71,6 +71,24 @@ return [
                     'class' => 'yii\rest\UrlRule',
                     'controller' => 'api/aula',
                     'pluralize' => false,
+                    'extraPatterns' => [
+                        'GET {id}/sessoes' => 'sessoes',
+                        'GET contagem' => 'contagem',
+                    ],
+                ],
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => 'api/sessao-aula',
+                    'pluralize' => false,
+                    'extraPatterns' => [
+                        'GET {id}/reservas' => 'reservas',
+                        'GET {id}/vagas' => 'vagas',
+                    ],
+                ],
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => 'api/reserva-aula',
+                    'pluralize' => false,
                 ],
             ],
         ],

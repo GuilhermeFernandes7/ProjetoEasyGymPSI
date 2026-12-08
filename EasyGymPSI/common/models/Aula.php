@@ -11,7 +11,6 @@ use Yii;
  * @property string $modalidade
  * @property int $capacidade
  *
- * @property ReservaAula[] $reservaAulas
  * @property SessaoAula[] $sessaoAulas
  */
 class Aula extends \yii\db\ActiveRecord
@@ -48,16 +47,6 @@ class Aula extends \yii\db\ActiveRecord
             'modalidade' => 'Modalidade',
             'capacidade' => 'Capacidade',
         ];
-    }
-
-    /**
-     * Gets query for [[ReservaAulas]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getReservaAulas()
-    {
-        return $this->hasMany(ReservaAula::class, ['aula_id' => 'aula_id']);
     }
 
     /**
