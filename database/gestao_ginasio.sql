@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 15, 2026 at 12:19 AM
+-- Generation Time: Dec 15, 2026 at 05:32 PM
 -- Server version: 9.1.0
 -- PHP Version: 8.4.0
 
@@ -33,23 +33,6 @@ CREATE TABLE `aula` (
   `capacidade` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Dumping data for table `aula`
---
-
-INSERT INTO `aula` (`aula_id`, `modalidade`, `capacidade`) VALUES
-(1, 'Yoga', 25),
-(2, 'Yoga', 20),
-(3, 'Yoga', 20),
-(4, 'Yoga', 20),
-(13, 'Pilates', 2),
-(14, 'Pilates', 2),
-(15, 'Yoga', 20),
-(22, 'Pilates', 2),
-(23, 'Pilates', 2),
-(27, 'Pilates', 2),
-(31, 'Pilates', 2);
-
 -- --------------------------------------------------------
 
 --
@@ -67,12 +50,10 @@ CREATE TABLE `auth_assignment` (
 --
 
 INSERT INTO `auth_assignment` (`item_name`, `user_id`, `created_at`) VALUES
-('admin', '1', 1794965102),
-('cliente', '10', 1797288460),
-('cliente', '11', 1797289313),
-('cliente', '4', 1794965102),
-('cliente', '7', 1794965102),
-('funcionario', '6', 1794965102);
+('admin', '1', 1797337823),
+('cliente', '4', 1797337823),
+('cliente', '7', 1797337823),
+('funcionario', '6', 1797337823);
 
 -- --------------------------------------------------------
 
@@ -95,23 +76,39 @@ CREATE TABLE `auth_item` (
 --
 
 INSERT INTO `auth_item` (`name`, `type`, `description`, `rule_name`, `data`, `created_at`, `updated_at`) VALUES
-('admin', 1, 'Administrador do sistema', NULL, NULL, 1794965102, 1794965102),
-('apagarSocio', 2, 'Apagar socios', NULL, NULL, 1794965102, 1794965102),
-('apagarTreino', 2, 'Apagar treinos', NULL, NULL, 1794965102, 1794965102),
-('apagarUtilizador', 2, 'Apagar utilizadores', NULL, NULL, 1794965102, 1794965102),
-('cliente', 1, 'Acesso apenas ao front-office (area cliente)', NULL, NULL, 1794965102, 1794965102),
-('criarSocio', 2, 'Criar socios', NULL, NULL, 1794965102, 1794965102),
-('criarTreino', 2, 'Criar treinos', NULL, NULL, 1794965102, 1794965102),
-('criarUtilizador', 2, 'Criar utilizadores', NULL, NULL, 1794965102, 1794965102),
-('editarSocio', 2, 'Editar socios', NULL, NULL, 1794965102, 1794965102),
-('editarTreino', 2, 'Editar treinos', NULL, NULL, 1794965102, 1794965102),
-('editarUtilizador', 2, 'Editar utilizadores', NULL, NULL, 1794965102, 1794965102),
-('funcionario', 1, 'Funcionario / PT: acesso ao back-office', NULL, NULL, 1794965102, 1794965102),
-('loginBackend', 2, 'Entrar no back-office', NULL, NULL, 1794965102, 1794965102),
-('verAreaCliente', 2, 'Ver a area do cliente (front-office)', NULL, NULL, 1794965102, 1794965102),
-('verSocio', 2, 'Ver socios', NULL, NULL, 1794965102, 1794965102),
-('verTreino', 2, 'Ver treinos', NULL, NULL, 1794965102, 1794965102),
-('verUtilizador', 2, 'Ver utilizadores', NULL, NULL, 1794965102, 1794965102);
+('admin', 1, 'Administrador do sistema', NULL, NULL, 1797337823, 1797337823),
+('apagarAula', 2, 'Apagar aulas', NULL, NULL, 1797337823, 1797337823),
+('apagarReserva', 2, 'Apagar uma reserva', NULL, NULL, 1797337823, 1797337823),
+('apagarReservaPropria', 2, 'Apagar uma reserva propria', 'reservaPropria', NULL, 1797337823, 1797337823),
+('apagarSessao', 2, 'Apagar sessoes de aula', NULL, NULL, 1797337823, 1797337823),
+('apagarSocio', 2, 'Apagar socios', NULL, NULL, 1797337823, 1797337823),
+('apagarTreino', 2, 'Apagar treinos', NULL, NULL, 1797337823, 1797337823),
+('apagarUtilizador', 2, 'Apagar utilizadores', NULL, NULL, 1797337823, 1797337823),
+('cliente', 1, 'Acesso apenas ao front-office (area cliente)', NULL, NULL, 1797337823, 1797337823),
+('criarAula', 2, 'Criar aulas', NULL, NULL, 1797337823, 1797337823),
+('criarReserva', 2, 'Criar reservas', NULL, NULL, 1797337823, 1797337823),
+('criarSessao', 2, 'Criar sessoes de aula', NULL, NULL, 1797337823, 1797337823),
+('criarSocio', 2, 'Criar socios', NULL, NULL, 1797337823, 1797337823),
+('criarTreino', 2, 'Criar treinos', NULL, NULL, 1797337823, 1797337823),
+('criarUtilizador', 2, 'Criar utilizadores', NULL, NULL, 1797337823, 1797337823),
+('editarAula', 2, 'Editar aulas', NULL, NULL, 1797337823, 1797337823),
+('editarReserva', 2, 'Editar reservas', NULL, NULL, 1797337823, 1797337823),
+('editarSessao', 2, 'Editar sessoes de aula', NULL, NULL, 1797337823, 1797337823),
+('editarSocio', 2, 'Editar socios', NULL, NULL, 1797337823, 1797337823),
+('editarTreino', 2, 'Editar treinos', NULL, NULL, 1797337823, 1797337823),
+('editarUtilizador', 2, 'Editar utilizadores', NULL, NULL, 1797337823, 1797337823),
+('funcionario', 1, 'Funcionario / PT: acesso ao back-office', NULL, NULL, 1797337823, 1797337823),
+('listarReservas', 2, 'Listar reservas (o cliente so ve as suas)', NULL, NULL, 1797337823, 1797337823),
+('loginBackend', 2, 'Entrar no back-office', NULL, NULL, 1797337823, 1797337823),
+('verAreaCliente', 2, 'Ver a area do cliente (front-office)', NULL, NULL, 1797337823, 1797337823),
+('verAula', 2, 'Ver aulas', NULL, NULL, 1797337823, 1797337823),
+('verReserva', 2, 'Ver uma reserva', NULL, NULL, 1797337823, 1797337823),
+('verReservaPropria', 2, 'Ver uma reserva propria', 'reservaPropria', NULL, 1797337823, 1797337823),
+('verSessao', 2, 'Ver sessoes de aula', NULL, NULL, 1797337823, 1797337823),
+('verSocio', 2, 'Ver socios', NULL, NULL, 1797337823, 1797337823),
+('verTodasReservas', 2, 'Ver as reservas de todos os clientes', NULL, NULL, 1797337823, 1797337823),
+('verTreino', 2, 'Ver treinos', NULL, NULL, 1797337823, 1797337823),
+('verUtilizador', 2, 'Ver utilizadores', NULL, NULL, 1797337823, 1797337823);
 
 -- --------------------------------------------------------
 
@@ -129,19 +126,41 @@ CREATE TABLE `auth_item_child` (
 --
 
 INSERT INTO `auth_item_child` (`parent`, `child`) VALUES
+('funcionario', 'apagarAula'),
+('apagarReservaPropria', 'apagarReserva'),
+('funcionario', 'apagarReserva'),
+('cliente', 'apagarReservaPropria'),
+('funcionario', 'apagarSessao'),
 ('funcionario', 'apagarSocio'),
 ('funcionario', 'apagarTreino'),
 ('admin', 'apagarUtilizador'),
+('funcionario', 'criarAula'),
+('cliente', 'criarReserva'),
+('funcionario', 'criarReserva'),
+('funcionario', 'criarSessao'),
 ('funcionario', 'criarSocio'),
 ('funcionario', 'criarTreino'),
 ('admin', 'criarUtilizador'),
+('funcionario', 'editarAula'),
+('funcionario', 'editarReserva'),
+('funcionario', 'editarSessao'),
 ('funcionario', 'editarSocio'),
 ('funcionario', 'editarTreino'),
 ('admin', 'editarUtilizador'),
 ('admin', 'funcionario'),
+('cliente', 'listarReservas'),
+('funcionario', 'listarReservas'),
 ('funcionario', 'loginBackend'),
 ('cliente', 'verAreaCliente'),
+('cliente', 'verAula'),
+('funcionario', 'verAula'),
+('funcionario', 'verReserva'),
+('verReservaPropria', 'verReserva'),
+('cliente', 'verReservaPropria'),
+('cliente', 'verSessao'),
+('funcionario', 'verSessao'),
 ('funcionario', 'verSocio'),
+('funcionario', 'verTodasReservas'),
 ('funcionario', 'verTreino'),
 ('admin', 'verUtilizador');
 
@@ -157,6 +176,13 @@ CREATE TABLE `auth_rule` (
   `created_at` int DEFAULT NULL,
   `updated_at` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Dumping data for table `auth_rule`
+--
+
+INSERT INTO `auth_rule` (`name`, `data`, `created_at`, `updated_at`) VALUES
+('reservaPropria', 0x4f3a33303a22636f6d6d6f6e5c726261635c5265736572766150726f7072696152756c65223a333a7b733a343a226e616d65223b733a31343a227265736572766150726f70726961223b733a393a22637265617465644174223b693a313739373333373832333b733a393a22757064617465644174223b693a313739373333373832333b7d, 1797337823, 1797337823);
 
 -- --------------------------------------------------------
 
@@ -263,9 +289,7 @@ INSERT INTO `perfil_utilizador` (`perfil_id`, `user_id`, `nome`, `nif`, `telefon
 (1, 1, NULL, '999999999', '910000000', 'Sede Easy Gym Leiria', '1990-01-01'),
 (4, 4, 'Gabriel Silvestre', NULL, NULL, NULL, NULL),
 (6, 6, 'Afonso Henriques', NULL, '123456789', NULL, NULL),
-(7, 7, 'D.dinis', NULL, '123456789', NULL, NULL),
-(10, 10, 'Teste Postman', NULL, '910000000', NULL, NULL),
-(11, 11, 'Teste Postman', NULL, '910000000', NULL, NULL);
+(7, 7, 'D.dinis', NULL, '123456789', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -294,15 +318,6 @@ CREATE TABLE `reserva_aula` (
   `data_reserva` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Dumping data for table `reserva_aula`
---
-
-INSERT INTO `reserva_aula` (`reserva_id`, `sessao_id`, `perfil_id`, `data_reserva`) VALUES
-(2, 13, 4, '2026-12-09 19:17:32'),
-(6, 17, 4, '2026-12-10 12:32:26'),
-(10, 21, 4, '2026-12-14 23:01:21');
-
 -- --------------------------------------------------------
 
 --
@@ -314,16 +329,6 @@ CREATE TABLE `sessao_aula` (
   `aula_id` int NOT NULL,
   `data_hora` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Dumping data for table `sessao_aula`
---
-
-INSERT INTO `sessao_aula` (`sessao_id`, `aula_id`, `data_hora`) VALUES
-(1, 14, '2026-12-22 10:00:00'),
-(13, 23, '2026-12-22 10:00:00'),
-(17, 27, '2026-12-22 10:00:00'),
-(21, 31, '2026-12-22 10:00:00');
 
 -- --------------------------------------------------------
 
@@ -350,11 +355,9 @@ CREATE TABLE `user` (
 
 INSERT INTO `user` (`id`, `username`, `auth_key`, `password_hash`, `password_reset_token`, `email`, `status`, `created_at`, `updated_at`, `verification_token`) VALUES
 (1, 'admin', 'edeb6100ec3c6ff588ec6ece0d2cb395', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', NULL, 'admin@easygym.pt', 10, 1794423523, 1794423523, NULL),
-(4, 'cliente2', 'yVoxORlzHkWMEFdgQIliJWPDf_BfeXdv', '$2y$13$HKFWynjlFuzM8nyB2VVJ9e76m9Nc8NFLcfLnUYdWGtCHjnQxp/Cxe', NULL, 'cliente2@email.pt', 10, 1794769334, 1797289315, NULL),
+(4, 'cliente2', 'yyldmGkguUNV1lrH5_nQ-kajDa6_8gRA', '$2y$13$HKFWynjlFuzM8nyB2VVJ9e76m9Nc8NFLcfLnUYdWGtCHjnQxp/Cxe', NULL, 'cliente2@email.pt', 10, 1794769334, 1797340731, NULL),
 (6, 'rei1', 'NQJcv7DVZYCwj2iZBxRO36DUeC2X1Piu', '$2y$13$HqMzhOzW9qnbBcOBsYAJe.PEUU11sgYIhSRbWEnsTAsphjZEJ.2zK', NULL, 'rei@email.pt', 10, 1794770591, 1794785499, NULL),
-(7, 'Ddinis', 'K0Vt4ri7oaxG8skLieLfgY_nvZSP6uny', '$2y$13$z9lksVcNICBXYevnt/YHBex3x1EZ/O8p2XzYk2tmffSf7AzSKpluC', NULL, 'D.dinis@email.pt', 8, 1794771445, 1794785493, NULL),
-(10, 'teste1797288459547', '_DhdE_IX63qOAg2wVMYU6y2aArIdZr94', '$2y$13$jdVMlFdYVzB7InY0xmqxGuqc4yde/TqSVgKx.12wQSG8JKsmL5uT6', NULL, 'teste1797288459547@email.pt', 8, 1797288460, 1797288460, NULL),
-(11, 'teste1797289312882', 'ReS7raq28eM0PeykFvfOTwcsC9MjO7rT', '$2y$13$Y3QbcWWsw81HaPslhytd0.fedinI6EY8IUYlPK1VrQdwnQYR2mX02', NULL, 'teste1797289312882@email.pt', 8, 1797289313, 1797289313, NULL);
+(7, 'Ddinis', 'K0Vt4ri7oaxG8skLieLfgY_nvZSP6uny', '$2y$13$z9lksVcNICBXYevnt/YHBex3x1EZ/O8p2XzYk2tmffSf7AzSKpluC', NULL, 'D.dinis@email.pt', 8, 1794771445, 1794785493, NULL);
 
 --
 -- Indexes for dumped tables
@@ -476,7 +479,7 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `aula`
 --
 ALTER TABLE `aula`
-  MODIFY `aula_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `aula_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
 
 --
 -- AUTO_INCREMENT for table `fatura`
@@ -506,7 +509,7 @@ ALTER TABLE `notificacao`
 -- AUTO_INCREMENT for table `perfil_utilizador`
 --
 ALTER TABLE `perfil_utilizador`
-  MODIFY `perfil_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `perfil_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `plano_treino`
@@ -518,19 +521,19 @@ ALTER TABLE `plano_treino`
 -- AUTO_INCREMENT for table `reserva_aula`
 --
 ALTER TABLE `reserva_aula`
-  MODIFY `reserva_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `reserva_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `sessao_aula`
 --
 ALTER TABLE `sessao_aula`
-  MODIFY `sessao_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `sessao_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- Constraints for dumped tables
