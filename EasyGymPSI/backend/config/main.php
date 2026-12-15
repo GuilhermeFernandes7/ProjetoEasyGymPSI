@@ -90,6 +90,10 @@ return [
                     'controller' => 'api/reserva-aula',
                     'pluralize' => false,
                 ],
+                'POST api/user/login' => 'api/user/login',
+                'POST api/user/register' => 'api/user/register',
+                'POST api/user/logout' => 'api/user/logout',
+                'GET api/user/me' => 'api/user/me',
             ],
         ],
 

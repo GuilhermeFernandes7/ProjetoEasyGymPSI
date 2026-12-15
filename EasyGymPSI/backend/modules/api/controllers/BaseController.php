@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace backend\modules\api\controllers;
 
+use backend\modules\api\components\ApiAuth;
 use common\models\User;
-use yii\filters\auth\HttpBasicAuth;
+use Yii;
 use yii\rest\ActiveController;
 
 class BaseController extends ActiveController
@@ -15,25 +16,19 @@ class BaseController extends ActiveController
     public function behaviors(): array
     {
         $behaviors = parent::behaviors();
-
-        $behaviors['authenticator'] = [
-            'class' => HttpBasicAuth::class,
-            'auth' => [$this, 'authenticate'],
-        ];
+        $behaviors['authenticator'] = ApiAuth::authenticator();
 
         return $behaviors;
     }
 
-    public function authenticate(string $username, string $password): ?User
+    public function beforeAction($action): bool
     {
-        $user = User::findByUsername($username);
-
-        if ($user !== null && $user->validatePassword($password)) {
-            $this->user = $user;
-
-            return $user;
+        if (!parent::beforeAction($action)) {
+            return false;
         }
 
-        return null;
+        $this->user = Yii::$app->user->identity;
+
+        return true;
     }
 }

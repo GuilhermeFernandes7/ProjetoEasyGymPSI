@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace common\models;
 
 use Yii;
-use yii\base\NotSupportedException;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 use yii\web\IdentityInterface;
@@ -146,9 +145,13 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * {@inheritdoc}
      */
-    public static function findIdentityByAccessToken($token, $type = null): never
+    public static function findIdentityByAccessToken($token, $type = null): User|null
     {
-        throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
+        if ($token === null || $token === '') {
+            return null;
+        }
+
+        return static::findOne(['auth_key' => $token, 'status' => self::STATUS_ACTIVE]);
     }
 
     /**
