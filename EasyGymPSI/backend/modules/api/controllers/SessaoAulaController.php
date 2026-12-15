@@ -11,13 +11,27 @@ class SessaoAulaController extends BaseController
 {
     public $modelClass = 'common\models\SessaoAula';
 
+    protected array $permissoes = [
+        'index' => 'verSessao',
+        'view' => 'verSessao',
+        'create' => 'criarSessao',
+        'update' => 'editarSessao',
+        'delete' => 'apagarSessao',
+        'reservas' => 'verTodasReservas',
+        'vagas' => 'verSessao',
+    ];
+
     public function actionReservas($id)
     {
+        $this->checkAccess('reservas');
+
         return $this->findSessao($id)->getReservaAulas()->all();
     }
 
     public function actionVagas($id)
     {
+        $this->checkAccess('vagas');
+
         $sessao = $this->findSessao($id);
         $reservas = (int) $sessao->getReservaAulas()->count();
         $capacidade = (int) $sessao->aula->capacidade;
@@ -40,5 +54,4 @@ class SessaoAulaController extends BaseController
 
         return $sessao;
     }
-
 }

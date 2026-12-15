@@ -11,8 +11,20 @@ class AulaController extends BaseController
 {
     public $modelClass = 'common\models\Aula';
 
+    protected array $permissoes = [
+        'index' => 'verAula',
+        'view' => 'verAula',
+        'create' => 'criarAula',
+        'update' => 'editarAula',
+        'delete' => 'apagarAula',
+        'sessoes' => 'verSessao',
+        'contagem' => 'verAula',
+    ];
+
     public function actionSessoes($id)
     {
+        $this->checkAccess('sessoes');
+
         $aula = Aula::findOne($id);
 
         if ($aula === null) {
@@ -24,6 +36,8 @@ class AulaController extends BaseController
 
     public function actionContagem()
     {
+        $this->checkAccess('contagem');
+
         return ['contagem' => (int) Aula::find()->count()];
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace console\controllers;
 
 use common\models\User;
+use common\rbac\ReservaPropriaRule;
 use Yii;
 use yii\console\Controller;
 use yii\console\ExitCode;
@@ -38,6 +39,23 @@ class RbacController extends Controller
             'criarUtilizador' => 'Criar utilizadores',
             'editarUtilizador' => 'Editar utilizadores',
             'apagarUtilizador' => 'Apagar utilizadores',
+            // API: aulas
+            'verAula' => 'Ver aulas',
+            'criarAula' => 'Criar aulas',
+            'editarAula' => 'Editar aulas',
+            'apagarAula' => 'Apagar aulas',
+            // API: sessoes de aula
+            'verSessao' => 'Ver sessoes de aula',
+            'criarSessao' => 'Criar sessoes de aula',
+            'editarSessao' => 'Editar sessoes de aula',
+            'apagarSessao' => 'Apagar sessoes de aula',
+            // API: reservas
+            'listarReservas' => 'Listar reservas (o cliente so ve as suas)',
+            'verTodasReservas' => 'Ver as reservas de todos os clientes',
+            'verReserva' => 'Ver uma reserva',
+            'criarReserva' => 'Criar reservas',
+            'editarReserva' => 'Editar reservas',
+            'apagarReserva' => 'Apagar uma reserva',
         ];
 
         $permissions = [];
@@ -48,18 +66,45 @@ class RbacController extends Controller
             $permissions[$name] = $permission;
         }
 
+        // regra: a reserva tem de ser do proprio utilizador
+        $regraReserva = new ReservaPropriaRule();
+        $auth->add($regraReserva);
+
+        $verReservaPropria = $auth->createPermission('verReservaPropria');
+        $verReservaPropria->description = 'Ver uma reserva propria';
+        $verReservaPropria->ruleName = $regraReserva->name;
+        $auth->add($verReservaPropria);
+        $auth->addChild($verReservaPropria, $permissions['verReserva']);
+
+        $apagarReservaPropria = $auth->createPermission('apagarReservaPropria');
+        $apagarReservaPropria->description = 'Apagar uma reserva propria';
+        $apagarReservaPropria->ruleName = $regraReserva->name;
+        $auth->add($apagarReservaPropria);
+        $auth->addChild($apagarReservaPropria, $permissions['apagarReserva']);
+
         $cliente = $auth->createRole('cliente');
         $cliente->description = 'Acesso apenas ao front-office (area cliente)';
         $auth->add($cliente);
         $auth->addChild($cliente, $permissions['verAreaCliente']);
 
+        foreach (['verAula', 'verSessao', 'listarReservas', 'criarReserva'] as $name) {
+            $auth->addChild($cliente, $permissions[$name]);
+        }
+        $auth->addChild($cliente, $verReservaPropria);
+        $auth->addChild($cliente, $apagarReservaPropria);
+
         $funcionario = $auth->createRole('funcionario');
         $funcionario->description = 'Funcionario / PT: acesso ao back-office';
         $auth->add($funcionario);
+
         foreach ([
                      'loginBackend',
                      'verSocio', 'criarSocio', 'editarSocio', 'apagarSocio',
                      'verTreino', 'criarTreino', 'editarTreino', 'apagarTreino',
+                     'verAula', 'criarAula', 'editarAula', 'apagarAula',
+                     'verSessao', 'criarSessao', 'editarSessao', 'apagarSessao',
+                     'listarReservas', 'verTodasReservas', 'verReserva',
+                     'criarReserva', 'editarReserva', 'apagarReserva',
                  ] as $name) {
             $auth->addChild($funcionario, $permissions[$name]);
         }

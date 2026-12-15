@@ -53,6 +53,10 @@ class UserController extends Controller
         if ($user->status !== User::STATUS_ACTIVE) {
             throw new ForbiddenHttpException('A conta ainda nao esta ativa.');
         }
+        // a app e so para clientes: admin e PT usam o back-office
+        if (!Yii::$app->authManager->checkAccess($user->id, 'cliente')) {
+            throw new ForbiddenHttpException('A app e so para clientes. Usa o back-office.');
+        }
 
         return [
             'token' => $user->auth_key,
