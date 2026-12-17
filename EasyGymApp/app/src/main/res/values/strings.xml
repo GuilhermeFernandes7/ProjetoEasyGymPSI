@@ -1,3 +1,44 @@
 <resources>
     <string name="app_name">EasyGymApp</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_server">Ligação ao servidor</string>
+    <string name="settings_host">Servidor (IP)</string>
+    <string name="settings_port">Porta</string>
+    <string name="settings_path">Caminho da API</string>
+    <string name="settings_test">Testar ligação</string>
+    <string name="settings_save">Guardar</string>
+    <string name="settings_fill">Preenche o servidor e a porta</string>
+    <string name="settings_saved">Definições guardadas</string>
+    <string name="settings_testing">A testar…</string>
+    <string name="settings_ok">Ligado · HTTP %1$d · %2$d ms</string>
+    <string name="settings_check_path">O servidor responde com HTTP %1$d. Confirma o caminho da API.</string>
+    <string name="settings_fail">Sem ligação. Confirma o IP, a porta e se o WAMP está a correr.</string>
+
+    <!-- Login -->
+    <string name="login_title">Easy Gym Leiria</string>
+    <string name="login_subtitle">Portal do sócio</string>
+    <string name="login_user">Utilizador</string>
+    <string name="login_pass">Password</string>
+    <string name="login_button">Entrar</string>
+    <string name="login_server_settings">Definições do servidor</string>
+    <string name="login_fill">Preenche o utilizador e a password.</string>
+
+    <!-- Erros -->
+    <string name="err_network">Sem ligação ao servidor. Verifica as Settings.</string>
+    <string name="err_http">Erro do servidor (HTTP %1$d).</string>
+    <string name="err_response">Resposta inesperada do servidor.</string>
+
+    <!-- Principal -->
+    <string name="title_home">Home</string>
+    <string name="title_classes">Aulas</string>
+    <string name="title_profile">Perfil</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_classes">Aulas</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="menu_logout">Terminar sessão</string>
+    <string name="home_hello">Olá, %1$s</string>
+    <string name="classes_placeholder">Aulas (próximo passo)</string>
+    <string name="profile_placeholder">Perfil (em breve)</string>
 </resources>
